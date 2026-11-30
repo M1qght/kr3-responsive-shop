@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script src="js/catalog-filters.js" defer></script>
+  <script src="js/shop-tools.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к содержимому</a>
@@ -45,6 +46,40 @@
         Здесь собраны устройства для работы, общения, игр и организации рабочего стола.
       </p>
     </section>
+
+    <details class="section info-card">
+      <summary>Собрать комплект и проверить бюджет</summary>
+      <form class="order-form" id="kit-form">
+        <div class="order-form__row">
+          <label class="order-form__field">Клавиатура
+            <select class="order-form__select" name="keyboard">
+              <option value="">Без клавиатуры</option>
+              <option>Forge K75</option>
+            </select>
+          </label>
+          <label class="order-form__field">Мышь
+            <select class="order-form__select" name="mouse">
+              <option value="">Без мыши</option>
+              <option>Pulse M20</option>
+            </select>
+          </label>
+        </div>
+        <div class="order-form__row">
+          <label class="order-form__field">Аксессуар
+            <select class="order-form__select" name="accessory">
+              <option value="">Без аксессуара</option>
+              <option>Beam L1</option>
+              <option>Link Dock 7</option>
+            </select>
+          </label>
+          <label class="order-form__field">Бюджет, ₽
+            <input class="order-form__input" name="budget" type="number" min="0" placeholder="Необязательно">
+          </label>
+        </div>
+        <button class="button button--primary" type="submit">Рассчитать комплект</button>
+        <p role="status" id="kit-result"></p>
+      </form>
+    </details>
 
     <div class="catalog-layout">
       <aside class="catalog-filters" aria-labelledby="filters-title">

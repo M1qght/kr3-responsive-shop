@@ -124,13 +124,31 @@
           </label>
 
           <button class="button button--primary button--large" type="submit">
-            Отправить заявку
+            Проверить заявку
           </button>
         </form>
 
+        <section id="checkout-preview" hidden>
+          <h2 id="checkout-preview-title" tabindex="-1">Проверьте данные заявки</h2>
+          <dl>
+            <dt>Товар</dt><dd id="preview-product"></dd>
+            <dt>Имя</dt><dd id="preview-name"></dd>
+            <dt>Телефон</dt><dd id="preview-phone"></dd>
+            <dt>E-mail</dt><dd id="preview-email"></dd>
+            <dt>Получение</dt><dd id="preview-delivery"></dd>
+            <dt>Дата связи</dt><dd id="preview-date"></dd>
+            <dt>Тема</dt><dd id="preview-topic"></dd>
+            <dt>Комментарий</dt><dd id="preview-comment"></dd>
+          </dl>
+          <div class="order-form__actions">
+            <button class="button button--secondary" id="checkout-edit" type="button">Изменить данные</button>
+            <button class="button button--primary" id="checkout-confirm" type="button">Подтвердить заявку</button>
+          </div>
+        </section>
+
         <div class="form-success" id="checkout-success" role="status" tabindex="-1" hidden>
-          <h2>Заявка принята</h2>
-          <p>Мы свяжемся с вами в рабочее время и уточним детали заказа.</p>
+          <h2>Данные заявки подтверждены</h2>
+          <p>Это учебная форма. Данные остаются на этой странице.</p>
           <a class="button button--secondary" href="catalog.html">Вернуться в каталог</a>
         </div>
       </section>
