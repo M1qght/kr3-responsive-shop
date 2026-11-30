@@ -78,6 +78,8 @@ const checkoutForm = document.getElementById('checkout-form');
 
 if (checkoutForm) {
   const productSelect = document.getElementById('checkout-product');
+  const preview = document.getElementById('checkout-preview');
+  const successBlock = document.getElementById('checkout-success');
   const requestedProduct = new URLSearchParams(window.location.search).get('product');
 
   const productExists = Array.from(productSelect.options).some((option) => {
@@ -99,9 +101,36 @@ if (checkoutForm) {
       return;
     }
 
-    const successBlock = document.getElementById('checkout-success');
+    const data = new FormData(checkoutForm);
+    const topic = checkoutForm.elements.namedItem('topic');
+    const date = data.get('date');
+    const values = {
+      product: productSelect.selectedOptions[0].textContent,
+      name: data.get('name'),
+      phone: data.get('phone'),
+      email: data.get('email'),
+      delivery: data.get('delivery') === 'pickup' ? 'Самовывоз' : 'Курьером',
+      date: date ? date.split('-').reverse().join('.') : 'Не указана',
+      topic: topic.selectedOptions[0].textContent,
+      comment: data.get('comment').trim() || 'Без комментария',
+    };
+    Object.entries(values).forEach(([field, value]) => {
+      document.getElementById(`preview-${field}`).textContent = value;
+    });
 
     checkoutForm.hidden = true;
+    preview.hidden = false;
+    document.getElementById('checkout-preview-title').focus();
+  });
+
+  document.getElementById('checkout-edit').addEventListener('click', () => {
+    preview.hidden = true;
+    checkoutForm.hidden = false;
+    productSelect.focus();
+  });
+
+  document.getElementById('checkout-confirm').addEventListener('click', () => {
+    preview.hidden = true;
     successBlock.hidden = false;
     successBlock.focus();
   });

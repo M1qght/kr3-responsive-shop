@@ -1024,6 +1024,33 @@ main {
   border-color: var(--color-danger) !important;
 }
 
+#kit-form,
+#return-form {
+  margin-top: var(--space-md);
+}
+
+#setup-guides summary,
+#kit-form,
+details.section > summary {
+  overflow-wrap: anywhere;
+}
+
+#setup-guides summary,
+details.section > summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+#checkout-preview dt {
+  font-weight: 700;
+}
+
+#checkout-preview dd {
+  margin: 0 0 var(--space-sm);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
 .form-success {
   padding: var(--space-xl);
   background-color: #edf9f3;

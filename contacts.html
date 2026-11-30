@@ -8,6 +8,7 @@
   <link rel="icon" href="images/madshop-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/shop-tools.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к содержимому</a>
@@ -95,11 +96,68 @@
           </p>
         </article>
         <article class="info-card">
-          <h3 class="info-card__title">Возврат</h3>
+          <h3 class="info-card__title" id="returns">Возврат</h3>
           <p class="info-card__text">
             Возврат в течение 14 дней при сохранении комплектации и внешнего вида.
           </p>
+          <form class="order-form" id="return-form">
+            <label class="order-form__field">Дата получения
+              <input class="order-form__input" name="received" type="date" required>
+            </label>
+            <button class="button button--primary" type="submit">Проверить срок</button>
+            <p role="status" id="return-result"></p>
+          </form>
         </article>
+      </div>
+    </section>
+
+    <section class="section" id="setup-guides">
+      <h2 class="section__title">Как подключить устройство</h2>
+      <div class="info-grid">
+        <details class="info-card">
+          <summary>Клавиатура Forge K75</summary>
+          <ol>
+            <li>Подключите кабель к клавиатуре и к порту USB компьютера.</li>
+            <li>Откройте текстовое поле и проверьте ввод. Если буквы появляются на другом языке, переключите раскладку в системе.</li>
+          </ol>
+        </details>
+        <details class="info-card">
+          <summary>Мышь Pulse M20</summary>
+          <ol>
+            <li>Проверьте заряд или батарейку и включите мышь.</li>
+            <li>Если используете USB-приёмник, подключите его к компьютеру. Для режима Bluetooth, если он поддерживается вашей версией, включите сопряжение по инструкции устройства.</li>
+            <li>Проверьте движение курсора и нажатия.</li>
+          </ol>
+        </details>
+        <details class="info-card">
+          <summary>Наушники Echo H40</summary>
+          <ol>
+            <li>Переведите наушники в режим сопряжения по инструкции устройства.</li>
+            <li>Откройте настройки Bluetooth в Windows или macOS и выберите Echo H40 в списке устройств.</li>
+            <li>В настройках звука выберите наушники как устройство вывода и проверьте звук.</li>
+          </ol>
+        </details>
+        <details class="info-card">
+          <summary>Веб-камера Focus C10</summary>
+          <ol>
+            <li>Подключите камеру к USB.</li>
+            <li>Выберите её в настройках видео приложения. Если изображения нет, проверьте разрешение на доступ к камере в настройках конфиденциальности Windows или macOS.</li>
+          </ol>
+        </details>
+        <details class="info-card">
+          <summary>Лампа Beam L1</summary>
+          <ol>
+            <li>Установите крепление на монитор по инструкции из комплекта.</li>
+            <li>Подключите питание и настройте яркость регулятором.</li>
+          </ol>
+        </details>
+        <details class="info-card">
+          <summary>USB-C хаб Link Dock 7</summary>
+          <ol>
+            <li>Подключите хаб к порту USB-C компьютера, затем подключите периферию к хабу.</li>
+            <li>Для монитора по HDMI убедитесь, что порт компьютера поддерживает вывод видео через USB-C.</li>
+          </ol>
+        </details>
       </div>
     </section>
 
