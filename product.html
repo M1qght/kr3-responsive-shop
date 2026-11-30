@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Механическая клавиатура Forge K75: описание, характеристики, комплектация и цена.">
-  <title>Клавиатура Forge K75 — MadShop</title>
+  <meta name="description" content="Характеристики гитар и музыкального оборудования.">
+  <title>Карточка товара — MadShop</title>
   <link rel="icon" href="images/madshop-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/product-cards.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к содержимому</a>
@@ -23,7 +26,7 @@
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
           <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="product.html" aria-current="page">Хит продаж</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Оформить заказ</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Корзина <span class="cart-count">0</span></a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
         </ul>
       </nav>
@@ -31,97 +34,36 @@
   </header>
 
   <main id="main-content">
+    <p class="cart-status" id="cart-status" role="status"></p>
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
       <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
-      <span class="breadcrumbs__current">Forge K75</span>
+      <span class="breadcrumbs__current">Карточка товара</span>
     </nav>
 
-    <article class="product-detail">
+    <article class="product-detail" id="product-detail">
       <div class="product-detail__visual">
-        <span class="product-detail__badge">Хит продаж</span>
-        <img
-          class="product-detail__image"
-          src="images/keyboard-forge-k75.png"
-          srcset="images/responsive/keyboard-forge-k75-384.webp 384w,
-                  images/responsive/keyboard-forge-k75-768.webp 768w,
-                  images/responsive/keyboard-forge-k75-960.webp 960w"
-          sizes="(min-width: 1200px) 560px, (min-width: 768px) 45vw, calc(100vw - 96px)"
-          width="720"
-          height="720"
-          alt="Чёрная механическая клавиатура Forge K75 с фиолетовыми клавишами"
-        >
+        <img class="product-detail__image" alt="" width="640" height="560">
       </div>
-
       <div class="product-detail__content">
-        <p class="product-detail__category">Механические клавиатуры</p>
-        <h1 class="product-detail__title">Forge K75</h1>
-        <p class="product-detail__rating">
-          <span aria-hidden="true">★★★★★</span> 4,9 из 5 · 37 отзывов
-        </p>
-        <p class="product-detail__lead">
-          Компактная клавиатура с отдельными стрелками и возможностью
-          менять переключатели без пайки.
-        </p>
-
-        <ul class="product-detail__highlights">
-          <li>Формат 75% — больше места для мыши</li>
-          <li>Hot Swap — быстрая замена переключателей</li>
-          <li>PBT-кейкапы с русской раскладкой</li>
-          <li>Съёмный кабель USB-C длиной 1,8 м</li>
-        </ul>
-
-        <div class="product-detail__buy">
-          <div>
-            <p class="product-detail__price">7 490 ₽</p>
-            <p class="product-detail__stock">В наличии</p>
-          </div>
-          <a class="button button--primary button--large" href="order.html?product=Forge%20K75">
-            Оформить заказ
-          </a>
-        </div>
-        <p class="product-detail__note">Гарантия 12 месяцев. <a href="contacts.html#returns">Проверить срок возврата</a>.</p>
-        <a class="text-link" href="contacts.html#setup-guides">Инструкции по подключению</a>
+        <p class="product-detail__category"></p>
+        <h1 class="product-detail__title"></h1>
+        <p class="product-detail__lead"></p>
+        <p class="product-detail__price"></p>
+        <button class="button button--primary button--large" type="button">В корзину</button>
+        <p><a class="text-link" href="contacts.html#setup-guides">Первые шаги с оборудованием</a></p>
+        <p><a class="text-link" href="contacts.html#returns">Проверить срок возврата</a></p>
       </div>
     </article>
-
     <section class="section">
-      <div class="section__heading">
-        <div>
-          <p class="section__eyebrow">Подробности</p>
-          <h2 class="section__title">Характеристики</h2>
-        </div>
+      <h2 class="section__title">Характеристики</h2>
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="spec-caption">
+        <table class="product-table">
+          <caption id="spec-caption"></caption>
+          <tbody id="product-specs"></tbody>
+        </table>
       </div>
-
-      <div class="specs-layout">
-        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="specs-caption">
-          <table class="product-table">
-            <caption id="specs-caption">Основные характеристики Forge K75</caption>
-            <tbody>
-              <tr><th scope="row">Тип</th><td>Механическая клавиатура</td></tr>
-              <tr><th scope="row">Формат</th><td>75%, 82 клавиши</td></tr>
-              <tr><th scope="row">Переключатели</th><td>Линейные, Hot Swap</td></tr>
-              <tr><th scope="row">Подключение</th><td>Проводное, USB-C</td></tr>
-              <tr><th scope="row">Подсветка</th><td>Белая, 5 уровней яркости</td></tr>
-              <tr><th scope="row">Материал кейкапов</th><td>PBT, двойное литьё</td></tr>
-              <tr><th scope="row">Вес</th><td>780 г</td></tr>
-              <tr><th scope="row">Гарантия</th><td>12 месяцев</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <aside class="package-card">
-          <h3 class="package-card__title">В комплекте</h3>
-          <ul class="package-card__list">
-            <li>Клавиатура Forge K75</li>
-            <li>Кабель USB-C</li>
-            <li>Съёмник кейкапов</li>
-            <li>Два запасных переключателя</li>
-            <li>Краткая инструкция</li>
-          </ul>
-          <a class="text-link" href="contacts.html">Задать вопрос о товаре →</a>
-        </aside>
-      </div>
+      <p><a class="text-link" id="product-source">Источник характеристик и фото</a></p>
     </section>
   </main>
 
@@ -132,7 +74,7 @@
           <img src="images/madshop-logo.svg" width="40" height="40" alt="">
           <span>MadShop</span>
         </a>
-        <p>Компьютерная периферия для работы, игр и творчества.</p>
+        <p>Гитары, усилители и эффекты для рока и метала.</p>
       </div>
       <div class="site-footer__column">
         <h2 class="site-footer__title">Покупателям</h2>

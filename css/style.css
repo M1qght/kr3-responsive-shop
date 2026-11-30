@@ -1259,3 +1259,90 @@ a.contact-card__link:hover {
 .site-footer__bottom p {
   margin: 0;
 }
+/* Оформление гитарного магазина */
+
+:root {
+  color-scheme: dark;
+  --color-bg: #111111;
+  --color-surface: #1b1b1b;
+  --color-surface-soft: #252525;
+  --color-text: #f4f4f4;
+  --color-muted: #bdbdbd;
+  --color-primary: #e7e7e7;
+  --color-primary-dark: #ffffff;
+  --color-primary-soft: #323232;
+  --color-dark: #101010;
+  --color-border: #424242;
+  --color-danger: #f0b7b7;
+  --color-success: #323232;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+.site-header { background: #171717; }
+.site-header__logo, .site-footer__brand img { background: #dedede; border-radius: var(--radius-sm); }
+body :focus-visible { outline: 2px solid #a8a8a8; outline-offset: 4px; }
+.site-header__inner { padding-block: 10px; }
+.cart-count { margin-inline-start: .35rem; }
+.hero { background: #1b1b1b; border-color: var(--color-border); }
+.hero__title { font-size: clamp(42px, 8.5vw, 106px); letter-spacing: -.075em; line-height: .93; }
+.hero__eyebrow, .section__eyebrow, .product-card__category { letter-spacing: .09em; }
+.hero__instrument { background: #ededed; border-radius: var(--radius-md); }
+.hero__instrument .hero__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.18;
+  object-fit: contain;
+  padding: clamp(12px, 3vw, 24px);
+  border-radius: inherit;
+  mix-blend-mode: multiply;
+}
+.product-card__image-link,
+.product-detail__visual { background: #e6e6e6; }
+.product-card__image, .product-detail__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.16;
+  object-fit: contain;
+  background: transparent;
+  padding: .75rem;
+  mix-blend-mode: multiply;
+}
+.button--primary, .button--primary:hover { color: #141414; }
+.button--secondary:hover { background: #333; }
+.product-card:hover, .product-card--featured { border-color: #a6a6a6; }
+.order-form__input, .order-form__select, .order-form__textarea, .filters-form__input {
+  background: #222;
+  border-color: #676767;
+}
+.contact-cta, .buyer-note { background: #242424; }
+.contact-cta__eyebrow, .buyer-note__eyebrow { color: #ddd; }
+[aria-invalid="true"] { background: #332525; }
+.form-success { background: #252525; }
+.contact-card, .info-card, .cart-item { overflow-wrap: anywhere; }
+.cart-list { list-style: none; padding: 0; margin: 0; }
+.cart-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  border-bottom: 1px solid var(--color-border);
+  padding-block: .85rem;
+}
+.cart-item input { max-width: 7rem; }
+.cart-item button { justify-self: start; }
+.cart-total { font-size: 1.35rem; margin-bottom: 0; }
+.cart-status { margin: 0; }
+.cart-status:not(:empty) {
+  position: fixed;
+  z-index: 20;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: min(26rem, calc(100vw - 2rem));
+  padding: .75rem 1rem;
+  color: var(--color-text);
+  background: #222;
+  border: 1px solid #777;
+  border-radius: var(--radius-sm);
+}

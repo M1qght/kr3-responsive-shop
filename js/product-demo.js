@@ -1,7 +1,7 @@
 (() => {
   const product = {
-    title: 'Forge K75',
-    price: 7490,
+    title: shopProducts[0].name,
+    price: shopProducts[0].price,
     discountPercent: 10,
     isAvailable: true,
     stock: 8,

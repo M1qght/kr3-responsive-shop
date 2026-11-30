@@ -1,34 +1,51 @@
 (() => {
   const kitForm = document.getElementById('kit-form');
   if (kitForm) {
-    const prices = new Map();
-    document.querySelectorAll('.product-card[data-category]').forEach((card) => {
-      const name = card.querySelector('.product-card__title').textContent.trim();
-      prices.set(name, Number(card.querySelector('.product-card__price data').value));
-    });
+    const groups = {
+      guitar: shopProducts.filter((product) => product.category === 'guitars'),
+      amp: shopProducts.filter((product) => product.kind === 'Комбоусилители'),
+      accessory: shopProducts.filter((product) => product.category === 'accessories' && product.compatibility),
+    };
 
-    const currency = new Intl.NumberFormat('ru-RU', {
-      style: 'currency', currency: 'RUB', maximumFractionDigits: 0,
-    });
+    function updateOptions(field, products) {
+      const select = kitForm.elements.namedItem(field);
+      const value = select.value;
+      select.replaceChildren(select.options[0]);
+      for (const product of products) {
+        select.add(new Option(product.name, product.id));
+      }
+      if (products.some((product) => product.id === value)) select.value = value;
+    }
+
+    function updateCompatibleOptions() {
+      const guitar = groups.guitar.find((product) => product.id === kitForm.elements.namedItem('guitar').value);
+      updateOptions('amp', guitar && guitar.compatibility !== 'electric' ? [] : groups.amp);
+      updateOptions('accessory', groups.accessory.filter((product) =>
+        !guitar || product.compatibility.includes(guitar.compatibility)));
+    }
+
+    updateOptions('guitar', groups.guitar);
+    updateCompatibleOptions();
+    kitForm.elements.namedItem('guitar').addEventListener('change', updateCompatibleOptions);
     const result = document.getElementById('kit-result');
 
     kitForm.addEventListener('submit', (event) => {
       event.preventDefault();
       const data = new FormData(kitForm);
-      const names = ['keyboard', 'mouse', 'accessory'].map((field) => data.get(field)).filter(Boolean);
+      const selected = ['guitar', 'amp', 'accessory'].map((field) => data.get(field)).filter(Boolean);
 
-      if (names.length === 0) {
+      if (selected.length === 0) {
         result.textContent = 'Выберите хотя бы один товар.';
         return;
       }
 
-      const total = names.reduce((sum, name) => sum + prices.get(name), 0);
-      let message = `Итого: ${currency.format(total)}.`;
+      const total = selected.reduce((sum, id) => sum + shopProducts.find((product) => product.id === id).price, 0);
+      let message = `Итого: ${shopCart.money(total)}.`;
       if (data.get('budget') !== '') {
         const difference = Number(data.get('budget')) - total;
         message += difference >= 0
-          ? ` Остаток бюджета: ${currency.format(difference)}.`
-          : ` Превышение бюджета: ${currency.format(-difference)}.`;
+          ? ` Остаток бюджета: ${shopCart.money(difference)}.`
+          : ` Превышение бюджета: ${shopCart.money(-difference)}.`;
       }
       result.textContent = message;
     });

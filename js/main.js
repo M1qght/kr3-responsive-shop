@@ -18,78 +18,13 @@ function clearInvalidState(event) {
   }
 }
 
-// Быстрый заказ на главной странице.
-const orderDialog = document.getElementById('order-dialog');
-const orderForm = document.getElementById('order-form');
-const selectedProductInput = document.getElementById('selected-product');
-const successMessage = document.getElementById('success-message');
-
-if (orderDialog && orderForm && selectedProductInput) {
-  const closeButtons = [
-    document.getElementById('close-order-dialog'),
-    document.getElementById('cancel-order-dialog')
-  ].filter(Boolean);
-
-  document.querySelectorAll('[data-product]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const productName = button.dataset.product;
-
-      selectedProductInput.value = productName;
-      document.getElementById('order-dialog-title').textContent = `Заказать ${productName}`;
-      orderDialog.showModal();
-    });
-  });
-
-  closeButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      orderDialog.close();
-    });
-  });
-
-  orderDialog.addEventListener('click', (event) => {
-    if (event.target === orderDialog) {
-      orderDialog.close();
-    }
-  });
-
-  orderForm.addEventListener('input', clearInvalidState);
-
-  orderForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    markInvalidFields(orderForm);
-
-    if (!orderForm.checkValidity()) {
-      orderForm.reportValidity();
-      return;
-    }
-
-    orderDialog.close();
-    orderForm.reset();
-    successMessage.hidden = false;
-
-    window.setTimeout(() => {
-      successMessage.hidden = true;
-    }, 5000);
-  });
-}
-
 // Отдельная форма на странице order.html.
 const checkoutForm = document.getElementById('checkout-form');
 
 if (checkoutForm) {
-  const productSelect = document.getElementById('checkout-product');
   const preview = document.getElementById('checkout-preview');
   const successBlock = document.getElementById('checkout-success');
-  const requestedProduct = new URLSearchParams(window.location.search).get('product');
-
-  const productExists = Array.from(productSelect.options).some((option) => {
-    return option.value === requestedProduct;
-  });
-
-  if (requestedProduct && productExists) {
-    productSelect.value = requestedProduct;
-  }
-
+  const cartSection = document.getElementById('cart');
   checkoutForm.addEventListener('input', clearInvalidState);
 
   checkoutForm.addEventListener('submit', (event) => {
@@ -101,11 +36,14 @@ if (checkoutForm) {
       return;
     }
 
+    const items = shopCart.items();
+    if (items.length === 0) return;
     const data = new FormData(checkoutForm);
     const topic = checkoutForm.elements.namedItem('topic');
     const date = data.get('date');
     const values = {
-      product: productSelect.selectedOptions[0].textContent,
+      product: items.map(({ product, quantity }) => product.name + ' × ' + quantity).join('\n'),
+      total: shopCart.money(shopCart.total()),
       name: data.get('name'),
       phone: data.get('phone'),
       email: data.get('email'),
@@ -119,6 +57,7 @@ if (checkoutForm) {
     });
 
     checkoutForm.hidden = true;
+    cartSection.hidden = true;
     preview.hidden = false;
     document.getElementById('checkout-preview-title').focus();
   });
@@ -126,10 +65,16 @@ if (checkoutForm) {
   document.getElementById('checkout-edit').addEventListener('click', () => {
     preview.hidden = true;
     checkoutForm.hidden = false;
-    productSelect.focus();
+    cartSection.hidden = false;
+    checkoutForm.elements.namedItem('name').focus();
   });
 
   document.getElementById('checkout-confirm').addEventListener('click', () => {
+    shopCart.clear();
+    document.getElementById('cart-list').replaceChildren();
+    document.getElementById('cart-total').textContent = shopCart.money(0);
+    document.getElementById('cart-empty').hidden = false;
+    cartSection.hidden = false;
     preview.hidden = true;
     successBlock.hidden = false;
     successBlock.focus();

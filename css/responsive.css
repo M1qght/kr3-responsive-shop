@@ -55,7 +55,7 @@ main,
 }
 
 .hero__title {
-  font-size: clamp(30px, 6vw, 68px);
+  font-size: clamp(42px, 7vw, 100px);
 }
 
 .hero__visual {
