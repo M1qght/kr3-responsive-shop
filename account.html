@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Учебный профиль, избранное и история заказов MadShop.">
+  <title>Личный кабинет — MadShop</title>
+  <link rel="icon" href="images/madshop-logo.svg" type="image/svg+xml">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/shop-ui.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/customer.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__brand" href="index.html">
+        <img class="site-header__logo" src="images/madshop-logo.svg" width="48" height="48" alt="">
+        <span class="site-header__name">MadShop</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li><a class="site-nav__link" href="about.html">О нас</a></li>
+          <li><a class="site-nav__link" href="order.html">Заказ <span class="cart-count" aria-hidden="true">0</span></a></li>
+          <li><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <button type="button" class="icon-button" id="theme" aria-label="Светлая тема" aria-pressed="false">☀</button>
+        <button type="button" class="icon-button" id="compare-open" aria-label="Сравнить товары"><img class="ui-icon" src="images/chart.svg" alt="" width="20" height="20"></button>
+        <a class="icon-button" href="account.html" aria-label="Личный кабинет"><img class="ui-icon" src="images/user.svg" alt="" width="20" height="20"></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro">
+      <h1 class="page-intro__title">Личный кабинет</h1>
+      <p>Данные хранятся в текущем браузере. Для учебного профиля используйте вымышленные контакты.</p>
+    </section>
+    <div class="info-grid">
+      <section class="info-card">
+        <h2>Профиль</h2>
+        <form id="profile-form" class="profile-form">
+          <label>Имя <input class="order-form__input" name="name" required></label>
+          <label>Телефон <input class="order-form__input" type="tel" name="phone"></label>
+          <label>Почта <input class="order-form__input" type="email" name="email"></label>
+          <button class="button button--primary">Сохранить</button>
+          <button class="button button--secondary" type="button" id="profile-clear">Очистить профиль</button>
+          <p id="profile-status" role="status"></p>
+        </form>
+      </section>
+      <section class="info-card"><h2>Избранное</h2><ul id="account-favorites"></ul><a href="catalog.html">Перейти в каталог</a></section>
+    </div>
+    <section class="section info-card"><h2>История заказов</h2><ul id="account-orders"></ul></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__about">
+        <a class="site-footer__brand" href="index.html"><img src="images/madshop-logo.svg" width="40" height="40" alt="">MadShop</a>
+        <p>Гитары и оборудование для тяжёлого звука.</p>
+      </div>
+      <nav aria-label="Навигация в подвале">
+        <h2 class="site-footer__title">Навигация</h2>
+        <ul class="site-footer__list">
+          <li><a href="index.html">Главная</a></li><li><a href="catalog.html">Каталог</a></li><li><a href="about.html">О нас</a></li><li><a href="order.html">Заказ</a></li><li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="site-footer__title">Контакты</h2>
+        <address class="site-footer__address icon-links">
+          <a href="contacts.html#pickup"><img class="ui-icon" src="images/pin.svg" alt="" width="20" height="20">Москва, ул. Электродная, 8</a>
+          <a href="tel:+74951234567"><img class="ui-icon" src="images/phone.svg" alt="" width="20" height="20">+7 (495) 123-45-67</a>
+          <span><img class="ui-icon" src="images/clock.svg" alt="" width="20" height="20">Самовывоз Пн–Сб, 11:00–19:00</span>
+          <a href="mailto:madshop@email.ru"><img class="ui-icon" src="images/mail.svg" alt="" width="20" height="20">madshop@email.ru</a>
+        </address>
+        <div class="icon-links"><a href="https://vk.com/"><img class="ui-icon" src="images/vk.svg" alt="" width="20" height="20">ВКонтакте</a><a href="https://t.me/"><img class="ui-icon" src="images/telegram.svg" alt="" width="20" height="20">Telegram</a></div>
+      </div>
+    </div>
+    <div class="site-footer__bottom"><p>© 2026 MadShop. Все права защищены.</p></div>
+  </footer>
+</body>
+</html>

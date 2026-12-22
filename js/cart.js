@@ -3,15 +3,31 @@ const shopCart = (() => {
   const format = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 });
   let quantities = {};
 
-  try {
-    const saved = JSON.parse(localStorage.getItem(key) || '{}') || {};
-    for (const product of shopProducts) {
-      const count = saved[product.id];
-      if (Number.isInteger(count) && count > 0 && count <= 99) quantities[product.id] = count;
+  function load() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || '{}') || {};
+      quantities = {};
+      for (const product of shopProducts) {
+        const count = saved[product.id];
+        if (Number.isInteger(count) && count > 0 && count <= 99) quantities[product.id] = count;
+      }
+    } catch {
+      // При недоступном хранилище оставляем текущие значения.
     }
-  } catch {
-    quantities = {};
   }
+
+  load();
+  function syncCart() {
+    load();
+    update();
+    document.dispatchEvent(new Event('madshop-cart-sync'));
+  }
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) syncCart();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) syncCart();
+  });
 
   function items() {
     return shopProducts.filter((product) => quantities[product.id])
@@ -20,7 +36,10 @@ const shopCart = (() => {
 
   function update() {
     const count = items().reduce((sum, item) => sum + item.quantity, 0);
-    document.querySelectorAll('.cart-count').forEach((badge) => { badge.textContent = count; });
+    document.querySelectorAll('.cart-count').forEach((badge) => {
+      badge.textContent = count;
+      badge.closest('a').setAttribute('aria-label', 'Заказ, товаров в корзине: ' + count);
+    });
   }
 
   function save() {
@@ -38,6 +57,7 @@ const shopCart = (() => {
     save();
   }
 
+  let statusTimer;
   document.addEventListener('click', (event) => {
     const button = event.target.closest('[data-cart-add]');
     if (!button) return;
@@ -46,9 +66,12 @@ const shopCart = (() => {
     const quantity = quantities[product.id] || 0;
     set(product.id, quantity + 1);
     const status = document.getElementById('cart-status');
-    if (status) status.textContent = quantity === 99
+    if (!status) return;
+    status.textContent = quantity === 99
       ? 'Максимум 99 единиц одного товара.'
       : `${product.name} добавлен в корзину. Количество: ${quantity + 1}.`;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => { status.textContent = ''; }, 4000);
   });
 
   update();
@@ -107,5 +130,6 @@ if (cartList) {
     }
   }
 
+  document.addEventListener('madshop-cart-sync', renderCart);
   renderCart();
 }

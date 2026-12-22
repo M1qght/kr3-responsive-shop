@@ -70,6 +70,11 @@ if (checkoutForm) {
   });
 
   document.getElementById('checkout-confirm').addEventListener('click', () => {
+    if (preview.hidden || !shopCart.items().length) return;
+    customerOrders.unshift(new Date().toLocaleDateString('ru-RU') + ' · ' +
+      document.getElementById('preview-product').textContent.replaceAll('\n', ', ') + ' · ' +
+      document.getElementById('preview-total').textContent);
+    saveCustomerData('orders', customerOrders);
     shopCart.clear();
     document.getElementById('cart-list').replaceChildren();
     document.getElementById('cart-total').textContent = shopCart.money(0);

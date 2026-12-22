@@ -14,7 +14,7 @@ if (productGrid) {
     const link = 'product.html?id=' + encodeURIComponent(product.id);
     const image = card.querySelector('img');
     image.src = 'images/guitars/' + product.id + '.jpg';
-    image.alt = product.name;
+    image.alt = product.kind + ' — ' + product.name;
     card.querySelector('.product-card__image-link').href = link;
     const title = card.querySelector('.product-card__title a');
     title.href = link;
@@ -25,6 +25,8 @@ if (productGrid) {
     price.value = product.price;
     price.textContent = shopCart.money(product.price);
     card.querySelector('button').dataset.cartAdd = product.id;
+    card.querySelector('button').setAttribute('aria-label', 'В корзину — ' + product.name);
+    addProductActions(card, product);
     productGrid.append(fragment);
   }
 
@@ -36,6 +38,7 @@ const detail = document.getElementById('product-detail');
 if (detail) {
   const id = new URLSearchParams(location.search).get('id');
   const product = shopProducts.find((item) => item.id === id) || featuredProduct;
+  document.querySelector('meta[name="description"]').content = product.name + '. ' + product.description;
   document.title = product.name + ' — MadShop';
   detail.querySelector('h1').textContent = product.name;
   detail.querySelector('.product-detail__category').textContent = product.kind;
@@ -43,8 +46,10 @@ if (detail) {
   detail.querySelector('.product-detail__price').textContent = shopCart.money(product.price);
   const image = detail.querySelector('img');
   image.src = 'images/guitars/' + product.id + '.jpg';
-  image.alt = product.name;
+  image.alt = product.kind + ' — ' + product.name;
   detail.querySelector('button').dataset.cartAdd = product.id;
+  detail.querySelector('button').setAttribute('aria-label', 'В корзину — ' + product.name);
+  addProductActions(detail.querySelector('button').parentElement, product);
   const source = document.getElementById('product-source');
   source.href = product.source;
   document.getElementById('spec-caption').textContent = 'Характеристики ' + product.name;
